@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Room 2.0 — Business Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --color-bg: #f9f9f7;
+    --color-surface: #ffffff;
+    --color-surface-2: #f1efe8;
+    --color-text: #1a1a1a;
+    --color-text-muted: #666;
+    --color-border: rgba(0,0,0,0.12);
+    --color-border-strong: rgba(0,0,0,0.22);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #111;
+      --color-surface: #1c1c1c;
+      --color-surface-2: #252525;
+      --color-text: #f0f0f0;
+      --color-text-muted: #999;
+      --color-border: rgba(255,255,255,0.1);
+      --color-border-strong: rgba(255,255,255,0.2);
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: 2rem 1rem 4rem;
+  }
+
+  .bp-root {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .bp-hero {
+    background: #0a0a0a;
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .bp-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: #7F77DD22;
+  }
+  .bp-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: #1D9E7511;
+  }
+  .bp-hero-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7F77DD;
+    margin-bottom: 0.75rem;
+  }
+  .bp-hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .bp-hero-title span { color: #5DCAA5; }
+  .bp-hero-sub {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 1.5rem;
+  }
+  .bp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bp-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 0.5px solid;
+  }
+  .bp-tag.purple { background: #26215C; color: #AFA9EC; border-color: #534AB7; }
+  .bp-tag.teal   { background: #04342C; color: #5DCAA5; border-color: #0F6E56; }
+  .bp-tag.amber  { background: #412402; color: #EF9F27; border-color: #854F0B; }
+
+  .bp-nav {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .bp-nav button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--color-border-strong);
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .bp-nav button.active, .bp-nav button:hover {
+    background: #7F77DD;
+    color: #fff;
+    border-color: #7F77DD;
+  }
+
+  .bp-section { display: none; }
+  .bp-section.active { display: block; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--color-text);
+    padding-bottom: 0.5rem;
+    border-bottom: 0.5px solid var(--color-border);
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+  }
+  .card p { font-size: 13.5px; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 0.5rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1rem; }
+  .kpi-card {
+    background: var(--color-surface-2);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+  }
+  .kpi-value { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; }
+  .kpi-label { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+  .kpi-card.purple .kpi-value { color: #7F77DD; }
+  .kpi-card.teal .kpi-value { color: #1D9E75; }
+  .kpi-card.amber .kpi-value { color: #EF9F27; }
+  .kpi-card.coral .kpi-value { color: #D85A30; }
+
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 2px;
+  }
+  .pill.purple { background: #EEEDFE; color: #3C3489; }
+  .pill.teal   { background: #E1F5EE; color: #085041; }
+  .pill.amber  { background: #FAEEDA; color: #633806; }
+  .pill.coral  { background: #FAECE7; color: #4A1B0C; }
+  .pill.green  { background: #EAF3DE; color: #27500A; }
+  .pill.red    { background: #FCEBEB; color: #501313; }
+  @media (prefers-color-scheme: dark) {
+    .pill.purple { background: #26215C; color: #AFA9EC; }
+    .pill.teal   { background: #04342C; color: #5DCAA5; }
+    .pill.amber  { background: #412402; color: #EF9F27; }
+    .pill.coral  { background: #4A1B0C; color: #F0997B; }
+    .pill.green  { background: #173404; color: #97C459; }
+    .pill.red    { background: #501313; color: #F09595; }
+  }
+
+  .rev-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--color-border);
+    font-size: 13.5px;
+  }
+  .rev-row:last-child { border-bottom: none; }
+  .rev-name { color: var(--color-text); font-weight: 500; }
+  .rev-range { color: #1D9E75; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; }
+
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 6px; top: 8px; bottom: 8px;
+    width: 0.5px;
+    background: var(--color-border-strong);
+  }
+  .tl-item { position: relative; margin-bottom: 1.25rem; }
+  .tl-dot {
+    position: absolute; left: -1.5rem; top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+  .tl-dot.purple { background: #EEEDFE; border-color: #7F77DD; }
+  .tl-dot.teal   { background: #E1F5EE; border-color: #1D9E75; }
+  .tl-dot.amber  { background: #FAEEDA; border-color: #EF9F27; }
+  .tl-dot.coral  { background: #FAECE7; border-color: #D85A30; }
+  @media (prefers-color-scheme: dark) {
+    .tl-dot.purple { background: #26215C; }
+    .tl-dot.teal   { background: #04342C; }
+    .tl-dot.amber  { background: #412402; }
+    .tl-dot.coral  { background: #4A1B0C; }
+  }
+  .tl-period {
+    font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tl-period.purple { color: #7F77DD; }
+  .tl-period.teal   { color: #1D9E75; }
+  .tl-period.amber  { color: #EF9F27; }
+  .tl-period.coral  { color: #D85A30; }
+  .tl-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; color: var(--color-text); }
+  .tl-desc  { font-size: 13px; color: var(--color-text-muted); line-height: 1.6; }
+
+  .risk-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--color-border);
+  }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .risk-name { font-size: 13.5px; font-weight: 500; margin-bottom: 2px; color: var(--color-text); }
+  .risk-sol  { font-size: 12.5px; color: var(--color-text-muted); }
+
+  .innov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .innov-card {
+    background: var(--color-surface-2);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+  .innov-icon { font-size: 20px; margin-bottom: 8px; }
+  .innov-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--color-text); }
+  .innov-desc  { font-size: 12px; color: var(--color-text-muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="bp-root">
+  <div class="bp-hero">
+      <div style="
+  text-align:center;
+  font-family:'Syne', sans-serif;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:3px;
+  color:#ffffff;
+  margin-bottom:10px;
+">
+  ABDELALI TAOUALI
+</div>
+    <div class="bp-hero-label">Business Plan · Maroc 2026</div>
+    <div class="bp-hero-title">Gaming Room <span>2.0</span></div>
+    <div class="bp-hero-sub">Le cyber café réinventé pour la génération Z marocaine</div>
+    <div class="bp-tags">
+      <span class="bp-tag purple">E-sport</span>
+      <span class="bp-tag teal">Streaming</span>
+      <span class="bp-tag amber">Tournois</span>
+      <span class="bp-tag teal">PS5</span>
+      <span class="bp-tag purple">Café & snacks</span>
+    </div>
+  </div>
+
+  <div class="bp-nav">
+    <button class="active" onclick="showTab('exec',this)">Résumé exécutif</button>
+    <button onclick="showTab('market',this)">Marché</button>
+    <button onclick="showTab('revenue',this)">Revenus</button>
+    <button onclick="showTab('marketing',this)">Marketing</button>
+    <button onclick="showTab('plan',this)">Plan d'action</button>
+    <button onclick="showTab('risks',this)">Risques</button>
+    <button onclick="showTab('innovation',this)">Innovation</button>
+  </div>
+
+  <div class="bp-section active" id="tab-exec">
+    <div class="section-title">Résumé exécutif</div>
+    <div class="kpi-grid">
+      <div class="kpi-card purple"><div class="kpi-value">15–25K</div><div class="kpi-label">MAD investissement min.</div></div>
+      <div class="kpi-card teal"><div class="kpi-value">8–15K</div><div class="kpi-label">MAD revenus/mois (phase 1)</div></div>
+      <div class="kpi-card amber"><div class="kpi-value">6–9</div><div class="kpi-label">Mois retour sur invest.</div></div>
+      <div class="kpi-card coral"><div class="kpi-value">15–24</div><div class="kpi-label">Ans cible principale</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Le concept</div>
+      <p>Gaming Room 2.0 est un espace de divertissement immersif qui transforme l'ancienne salle de jeux en un hub culturel pour gamers et créateurs de contenu. À mi-chemin entre club, café et studio, le lieu combine consoles PS5, tournois e-sport, coin streaming et espace café dans une ambiance premium.</p>
+      <p>Le positionnement cible la clientèle 15–24 ans, majoritairement masculine mais ouvert aux filles via des soirées thématiques, dans des villes comme Casablanca, Rabat, Marrakech, Agadir ou Tanger.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Avantage concurrentiel</div>
+      <p><span class="pill purple">Branding fort</span> <span class="pill teal">Coin streaming unique</span> <span class="pill amber">Tournois réguliers</span> <span class="pill green">Réservation WhatsApp</span> <span class="pill coral">Ambiance premium</span></p>
+      <p style="margin-top: 0.75rem;">Contrairement aux vieux cybercafés, Gaming Room 2.0 mise sur l'expérience, l'identité visuelle forte et la communauté en ligne. Chaque visite est partageable sur TikTok et Instagram.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Modèle économique</div>
+      <p>Revenus diversifiés : location horaire de postes PS5, ventes café/snacks, frais d'inscription tournois, sponsors locaux, abonnements mensuels, et monétisation du contenu streaming.</p>
+    </div>
+  </div>
+
+  <div class="bp-section" id="tab-market">
+    <div class="section-title">Étude de marché</div>
+    <div class="kpi-grid">
+      <div class="kpi-card teal"><div class="kpi-value">+45%</div><div class="kpi-label">Croissance e-sport MENA</div></div>
+      <div class="kpi-card purple"><div class="kpi-value">35M+</div><div class="kpi-label">Gamers au Maroc (estimé)</div></div>
+      <div class="kpi-card amber"><div class="kpi-value">60%</div><div class="kpi-label">Moins de 30 ans au Maroc</div></div>
+      <div class="kpi-card coral"><div class="kpi-value">3–5</div><div class="kpi-label">Concurrents directs / ville</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Opportunité de marché</div>
+      <p>La jeunesse marocaine est hyper-connectée mais manque d'espaces physiques premium dédiés au gaming. La pénétration du smartphone dépasse 80%, FIFA et Call of Duty sont des phénomènes culturels, et TikTok est omniprésent.</p>
+      <p>Le marché e-sport en Afrique du Nord croît fortement. Des tournois comme la Morocco Gaming Cup attirent des milliers de participants. Il n'existe pas encore de chaîne de Gaming Rooms structurée au Maroc.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Analyse concurrentielle</div>
+      <p><span class="pill red">Concurrents directs</span> Vieux cybercafés reconvertis sans branding, salles PS isolées sans concept global, domicile des joueurs (la concurrence principale).</p>
+      <p><span class="pill teal">Avantages vs concurrence</span> Ambiance curatée, tournois organisés, coin streaming, réservation en ligne, café premium — autant d'éléments absents chez la concurrence traditionnelle.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Profil client cible</div>
+      <p><span class="pill purple">Primary</span> Garçons 15–22 ans, lycéens/étudiants, budget 20–50 MAD/séance</p>
+      <p><span class="pill teal">Secondary</span> Jeunes actifs 22–28 ans, sessions weekends et soirées</p>
+      <p><span class="pill amber">Tertiary</span> Streamers et créateurs de contenu cherchant un setup professionnel</p>
+    </div>
+  </div>
+
+  <div class="bp-section" id="tab-revenue">
+    <div class="section-title">Sources de revenus & projections</div>
+    <div class="card">
+      <div class="card-title">Revenus mensuels estimés (petite structure, 6–8 postes PS5)</div>
+      <div class="rev-row"><span class="rev-name">Location PS5 (horaire)</span><span class="rev-range">3 000 – 6 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Café & snacks</span><span class="rev-range">1 500 – 3 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Tournois (inscriptions)</span><span class="rev-range">800 – 2 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Abonnements mensuels</span><span class="rev-range">500 – 1 500 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Sponsoring local</span><span class="rev-range">500 – 2 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Location coin streaming</span><span class="rev-range">300 – 1 000 MAD</span></div>
+      <div class="rev-row" style="border-top: 1.5px solid var(--color-border-strong); margin-top:4px;">
+        <span class="rev-name" style="font-family:'Syne',sans-serif; font-size:15px;">Total estimé</span>
+        <span class="rev-range" style="font-size:18px;">6 600 – 15 500 MAD</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Structure des coûts mensuels</div>
+      <div class="rev-row"><span class="rev-name">Loyer (selon ville)</span><span style="color:var(--color-text-muted);font-size:13.5px;">1 500 – 4 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Électricité</span><span style="color:var(--color-text-muted);font-size:13.5px;">500 – 1 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Internet fibre</span><span style="color:var(--color-text-muted);font-size:13.5px;">300 – 500 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Achats café/snacks</span><span style="color:var(--color-text-muted);font-size:13.5px;">600 – 1 200 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Marketing & réseaux sociaux</span><span style="color:var(--color-text-muted);font-size:13.5px;">300 – 600 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Divers (maintenance…)</span><span style="color:var(--color-text-muted);font-size:13.5px;">200 – 500 MAD</span></div>
+      <div class="rev-row" style="border-top: 1.5px solid var(--color-border-strong); margin-top:4px;">
+        <span class="rev-name" style="font-family:'Syne',sans-serif;">Total charges</span>
+        <span style="color:#E24B4A; font-family:'Syne',sans-serif; font-weight:700;">3 400 – 7 800 MAD</span>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card teal"><div class="kpi-value">1 500–7 700</div><div class="kpi-label">MAD bénéfice net / mois</div></div>
+      <div class="kpi-card purple"><div class="kpi-value">15–25K</div><div class="kpi-label">MAD investissement initial</div></div>
+    </div>
+  </div>
+
+  <div class="bp-section" id="tab-marketing">
+    <div class="section-title">Stratégie marketing</div>
+    <div class="card">
+      <div class="card-title">Positionnement de marque</div>
+      <p>Choisir un nom court, mémorable, en français ou darija gaming : ex. Level Up, GG Room, Zone Gaming. Créer une identité visuelle forte (logo, couleurs néon/sombre) qui se décline sur les réseaux, les murs du local, les goodies.</p>
+      <p>Le slogan doit frapper : "Joue. Streame. Domine." ou "Ta zone. Tes règles."</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Lancement — 30 jours avant ouverture</div>
+      <p><span class="pill purple">Semaine 1–2</span> Créer les comptes Instagram + TikTok. Poster du contenu behind-the-scenes (installation, setup PS5, aménagement). Teasing mystérieux avec compte à rebours.</p>
+      <p><span class="pill teal">Semaine 3</span> Contacter 3–5 micro-influenceurs gaming locaux (5K–50K abonnés). Offrir une session gratuite en échange de contenu. Une story TikTok = des centaines de vues locales.</p>
+      <p><span class="pill amber">Semaine 4</span> Inauguration événement : tournoi FIFA gratuit le jour J avec prix. Inviter amis, famille, influenceurs. Stories en temps réel. Récolter les 100 premiers abonnés Instagram.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Stratégie réseaux sociaux continue</div>
+      <p><span class="pill teal">TikTok</span> Clips de moments épiques en tournoi, réactions de joueurs, time-lapse du lieu, humour gaming darija. Fréquence : 4–5 vidéos/semaine.</p>
+      <p><span class="pill purple">Instagram</span> Annonces tournois, photos ambiance, promotion abonnements, stories réservation WhatsApp. Fréquence : 1 post/jour + stories.</p>
+      <p><span class="pill amber">WhatsApp</span> Groupe de clients réguliers pour annonces privées, promos flash, rappels tournois. Très efficace au Maroc.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Fidélisation</div>
+      <p>Carte de fidélité (10 heures achetées = 1 heure offerte), abonnement mensuel illimité, statut "membre VIP" pour les meilleurs joueurs du classement mensuel.</p>
+    </div>
+  </div>
+
+  <div class="bp-section" id="tab-plan">
+    <div class="section-title">Plan d'action — lancement petit budget</div>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot purple"></div>
+          <div class="tl-period purple">Mois 0 — Préparation (0–5K MAD)</div>
+          <div class="tl-title">Validation & local</div>
+          <div class="tl-desc">Identifier un local 30–60m² bien situé (près lycée/université). Négocier loyer 2–3 mois sans payer. Créer les réseaux sociaux. Constituer le dossier juridique (patente, RC).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-period teal">Mois 1 — Setup (10–15K MAD)</div>
+          <div class="tl-title">Équipement minimum viable</div>
+          <div class="tl-desc">Acheter 4–6 PS5 (d'occasion si budget serré), 4–6 TV 43". Aménagement basique : chaises gaming, lumières LED, petite machine à café. Installer la fibre optique. Décorer avec l'identité visuelle.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot amber"></div>
+          <div class="tl-period amber">Mois 1 — Lancement</div>
+          <div class="tl-title">Ouverture événement</div>
+          <div class="tl-desc">Tournoi FIFA d'inauguration gratuit. Inviter influenceurs. Mettre en place le système de réservation WhatsApp. Première semaine : tarifs promo pour attirer les early adopters.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot coral"></div>
+          <div class="tl-period coral">Mois 2–3 — Consolidation</div>
+          <div class="tl-title">Croissance organique</div>
+          <div class="tl-desc">Lancer les tournois hebdomadaires (petites mises). Introduire les abonnements mensuels. Activer le coin streaming. Contacter sponsors locaux (boissons énergétiques, fast-food).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-period teal">Mois 4–6 — Optimisation</div>
+          <div class="tl-title">Rentabilité et scale</div>
+          <div class="tl-desc">Analyser les revenus. Ajouter postes si demande forte. Développer les partenariats. Envisager soirées thématiques. Viser le retour sur investissement complet.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Budget indicatif démarrage</div>
+      <div class="rev-row"><span class="rev-name">4–6 PS5 + manettes (occasion)</span><span class="rev-range">8 000 – 12 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">4–6 TV 43" (occasion)</span><span class="rev-range">3 000 – 6 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Chaises gaming</span><span class="rev-range">1 500 – 3 000 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Décoration & LED</span><span class="rev-range">500 – 1 500 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Machine café + stock initial</span><span class="rev-range">800 – 1 500 MAD</span></div>
+      <div class="rev-row"><span class="rev-name">Branding & communication</span><span class="rev-range">500 – 1 000 MAD</span></div>
+      <div class="rev-row" style="border-top: 1.5px solid var(--color-border-strong); margin-top:4px;">
+        <span class="rev-name" style="font-family:'Syne',sans-serif;">Total estimé</span>
+        <span class="rev-range" style="font-size:18px;">14 300 – 25 000 MAD</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bp-section" id="tab-risks">
+    <div class="section-title">Risques & solutions</div>
+    <div class="card">
+      <div class="risk-row">
+        <div class="risk-icon">⚡</div>
+        <div>
+          <div class="risk-name">Faible fréquentation au départ</div>
+          <div class="risk-sol">Solution : événements de lancement gratuits, partenariats avec lycées et universités proches, tarifs promo 1er mois, programme parrainage.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon">🔧</div>
+        <div>
+          <div class="risk-name">Pannes équipement (PS5, TV)</div>
+          <div class="risk-sol">Solution : toujours avoir 1 poste de réserve, contrat maintenance, fonds d'urgence de 2 000 MAD. Acheter auprès de revendeurs avec garantie.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon">🏢</div>
+        <div>
+          <div class="risk-name">Concurrence d'un local similaire</div>
+          <div class="risk-sol">Solution : différenciation forte par l'ambiance et les événements. Un concurrent fait monter la demande globale. Se concentrer sur la fidélité de la communauté.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon">📋</div>
+        <div>
+          <div class="risk-name">Problèmes réglementaires / autorisations</div>
+          <div class="risk-sol">Solution : s'immatriculer dès le départ (patente, registre commerce). Respecter les horaires d'ouverture légaux. Contacter la commune pour les autorisations.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon">📉</div>
+        <div>
+          <div class="risk-name">Saisonnalité (examens scolaires)</div>
+          <div class="risk-sol">Solution : cibler les weekends et soirées même en période scolaire. Créer des packages "après exam" et des soirées spéciales vacances.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon">💰</div>
+        <div>
+          <div class="risk-name">Trésorerie insuffisante</div>
+          <div class="risk-sol">Solution : prévente d'abonnements mensuels avant ouverture, microcrédit Al Barid Bank ou Fondation Banque Populaire, prévendre des pass tournois.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bp-section" id="tab-innovation">
+    <div class="section-title">Idées d'innovation & évolution</div>
+    <div class="innov-grid">
+      <div class="innov-card">
+        <div class="innov-icon">🥽</div>
+        <div class="innov-title">VR Zone</div>
+        <div class="innov-desc">Ajouter 1–2 casques VR (Meta Quest 2 occasion). Facturer 50–80 MAD / 30 min. Énorme attractivité pour TikTok.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">🎟</div>
+        <div class="innov-title">Abonnements Premium</div>
+        <div class="innov-desc">Pass mensuel illimité (200–400 MAD/mois), accès prioritaire aux tournois et réservations. Revenu récurrent prévisible.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">📡</div>
+        <div class="innov-title">Streaming pro</div>
+        <div class="innov-desc">Diffuser les tournois en direct sur Twitch/YouTube. Monétiser via dons, sponsors. Construire une audience nationale.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">🎓</div>
+        <div class="innov-title">Coaching gaming</div>
+        <div class="innov-desc">Sessions de coaching FIFA/COD par les meilleurs joueurs. 100–200 MAD/heure. Attirer des parents qui veulent "améliorer" leur enfant.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">🏆</div>
+        <div class="innov-title">Ligue inter-villes</div>
+        <div class="innov-desc">Organiser des tournois en ligne entre Gaming Rooms de différentes villes. Créer un championnat national avec prix.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">🎂</div>
+        <div class="innov-title">Événements privés</div>
+        <div class="innov-desc">Privatiser le lieu pour anniversaires, team building d'entreprises, soirées étudiantes. 1 500–3 000 MAD / événement.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">🤝</div>
+        <div class="innov-title">Franchise</div>
+        <div class="innov-desc">Après succès, vendre le concept clé en main à d'autres villes. Devenir la première chaîne Gaming Room au Maroc.</div>
+      </div>
+      <div class="innov-card">
+        <div class="innov-icon">🛍</div>
+        <div class="innov-title">Merch gaming</div>
+        <div class="innov-desc">T-shirts, casquettes, hoodies à l'effigie du lieu. Vendu sur place et en ligne. Fidélise la communauté et génère du revenu passif.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.bp-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.bp-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Protection contre le clic droit
+document.addEventListener('contextmenu', event => event.preventDefault());
+
+// Protection contre les touches de développement (F12, Ctrl+Shift+I, Ctrl+U)
+document.onkeydown = function(e) {
+  if (e.keyCode == 123) return false; // F12
+  if (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 73)) return false; // Inspecter
+  if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false; // Voir source
+}
+</script>
+</body>
+</html>
